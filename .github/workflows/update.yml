@@ -22,6 +22,8 @@ jobs:
 
       - name: Build repo.json
         id: build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           python3 tools/update_repo.py | tee "$RUNNER_TEMP/update.log"
           echo "result=$(tail -n 1 "$RUNNER_TEMP/update.log")" >> "$GITHUB_OUTPUT"
