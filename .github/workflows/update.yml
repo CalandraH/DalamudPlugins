@@ -1,0 +1,36 @@
+# Collects the repo.json of every plugin repository in sources.txt into this repository's repo.json, every hour and
+# on demand (Actions > Update repo.json > Run workflow). The plugins' releases stay in their own repositories.
+name: Update repo.json
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build repo.json
+        id: build
+        run: |
+          python3 tools/update_repo.py | tee "$RUNNER_TEMP/update.log"
+          echo "result=$(tail -n 1 "$RUNNER_TEMP/update.log")" >> "$GITHUB_OUTPUT"
+
+      - name: Commit if it changed
+        if: steps.build.outputs.result == 'changed'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add repo.json
+          git commit -m "repo.json: $(grep -E '^[^:]+/[^:]+: ' "$RUNNER_TEMP/update.log" | sed 's/^[^:]*: //' | paste -sd ',' - | sed 's/,/, /g')"
+          git push

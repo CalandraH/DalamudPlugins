@@ -1,0 +1,2 @@
+# One plugin repository per line (owner/repository). Each keeps its own repo.json on main.
+CalandraH/Headroom
