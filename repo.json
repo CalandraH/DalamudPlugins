@@ -26,6 +26,6 @@
     "DownloadLinkTesting": "https://github.com/CalandraH/Headroom/releases/download/v0.4.9/Headroom-0.4.9.zip",
     "Changelog": "- New installs start on Mild: Headroom steps in only under 30 fps or with graphics memory 96 % full. Saved settings stay as they are.\n- First steps: after a new install the window shows four short steps first: strength, who always stays, how to keep someone from ever being hidden, and the server info bar. A chat line says once that Headroom is on and that `/headroom` sets it up. \"Options > Show the first steps again\" brings them back.",
     "LastUpdate": 1797675032,
-    "DownloadCount": 11
+    "DownloadCount": 13
   }
 ]
