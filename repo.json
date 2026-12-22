@@ -26,6 +26,6 @@
     "DownloadLinkTesting": "https://github.com/CalandraH/Headroom/releases/download/v0.6.0/Headroom-0.6.0.zip",
     "Changelog": "- New setting \"Priority\", right below \"Strength\": what matters more to you when hiding people barely helps. A place with its own settings has its own priority too.\n  - People first gives up sooner, and people come back with less room (4 fps above the target). Some may come and go more often.\n  - Balanced is the new default, also for existing settings.\n  - Frame rate first works like 0.5.0.\n- When hiding brings too little, everyone hidden for the frame rate comes back now. In 0.5.0, whoever seemed to help stayed hidden, but a swinging frame rate alone looks like help in 1 case of 5, so many people were gone for nothing.\n- A frame rate that hovers around the target no longer starts the count over each time: it has to hold the target for 30 s now (6 s before).\n- All hides are judged together sooner: after twice as many instead of three times.\n- The price: where hiding does help, Balanced is usually about 1 fps or less below 0.5.0 in simulations, and 2 to 3.5 fps at very low frame rates or while you walk through a crowd.",
     "LastUpdate": 1797917286,
-    "DownloadCount": 22
+    "DownloadCount": 23
   }
 ]
